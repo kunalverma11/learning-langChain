@@ -1,5 +1,3 @@
-import os
-
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
@@ -24,7 +22,7 @@ def generate_summary():
     summary_template = """
         Given the information {information} about a person I want to create:
         1. A short summary
-        2. Two interesting facts about the person 
+        2. Two interesting facts about the person
     """
 
     prompt = PromptTemplate(
@@ -32,7 +30,7 @@ def generate_summary():
         template=summary_template,
     )
 
-    llm = ChatOpenAI(temperature=0, model_name="gpt-3.5-turbo")
+    llm = ChatOpenAI(temperature=0, model="gpt-3.5-turbo")
     chain = prompt | llm
     response = chain.invoke(input={"information": information})
 
